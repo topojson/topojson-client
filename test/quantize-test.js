@@ -44,3 +44,8 @@ tape("topojson.quantize(topology, n) returns a new topology with a bounding box"
   test.equal(before.bbox, null);
   test.end();
 });
+tape("topojson.quantize(topology, n) preserves extra dimensions on the last point of an empty arc", function(test) {
+  var topology = {type: "Topology", bbox: [0, 0, 10, 10], objects: {empty: {type: "LineString", arcs: [0]}}, arcs: [[[1, 2, 3], [0, 0, 4], [0, 0, 5]]]};
+  test.deepEqual(topojson.quantize(topology, 1e4).arcs, [[[1000, 2000, 3], [0, 0, 5]]]);
+  test.end();
+});
